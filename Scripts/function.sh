@@ -150,10 +150,14 @@ function generate_config() {
     remove_wifi $target
   fi
 
-  set_nss_driver $config_file
+  if [ -d "package/qca-nss/qca-nss-drv" ] || [ -d "feeds/nss_packages" ]; then
+    set_nss_driver $config_file
+  fi
   #增加ebpf
   cat_ebpf_config $config_file
-  enable_skb_recycler $config_file
+  if grep -q "KERNEL_SKB_RECYCLER" config/Config-kernel.in 2>/dev/null; then
+    enable_skb_recycler $config_file
+  fi
   set_kernel_size
   #增加内核选项
   cat_kernel_config "target/linux/qualcommax/${target}/config-default"
