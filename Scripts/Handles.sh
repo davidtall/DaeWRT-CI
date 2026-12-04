@@ -57,8 +57,20 @@ if [ -d "$PKG_PATH/luci-app-mini-diskmanager" ]; then
 	fi
 fi
 
-#修复TailScale配置文件冲突
 FEEDS_PACKAGES="$PKG_PATH/../feeds/packages"
+
+#关闭GnuTLS的TPM2自动探测，避免引入未声明的TSS2依赖
+GNUTLS_FILE="$FEEDS_PACKAGES/libs/gnutls/Makefile"
+if [ -f "$GNUTLS_FILE" ] && ! grep -q -- '--without-tpm2' "$GNUTLS_FILE"; then
+	echo " "
+	if sed -i '/package.mk/a CONFIGURE_ARGS += --without-tpm2' "$GNUTLS_FILE"; then
+		echo "gnutls has been fixed!"
+	else
+		echo "gnutls fix failed; continuing!"
+	fi
+fi
+
+#修复TailScale配置文件冲突
 TS_FILE="$(find "$FEEDS_PACKAGES" -maxdepth 3 -type f -wholename '*/tailscale/Makefile' -print -quit 2>/dev/null)"
 if [ -f "$TS_FILE" ]; then
 	echo " "
