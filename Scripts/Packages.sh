@@ -81,8 +81,9 @@ UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "main" "" "axonhub diskmanager geco
 UPDATE_PACKAGE "vnt" "lmq8267/luci-app-vnt" "main"
 
 
-UPDATE_PACKAGE "luci-app-daed" "QiuSimons/luci-app-daed" "kix"
-UPDATE_PACKAGE "luci-app-dae" "davidtall/luci-app-dae" "main"
+
+#UPDATE_PACKAGE "luci-app-dae" "davidtall/luci-app-dae" "main"
+UPDATE_PACKAGE "luci-app-daeuniverse" "davidtall/luci-app-daeuniverse" "master"
 UPDATE_PACKAGE "luci-app-pushbot" "zzsj0928/luci-app-pushbot" "master"
 UPDATE_PACKAGE "luci-app-nginx-manager" "hello-yunshu/luci-app-nginx-manager" "main"
 #UPDATE_PACKAGE "luci-app-dockerman" "lisaac/luci-app-dockerman" "master"
